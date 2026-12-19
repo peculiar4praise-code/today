@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>오늘의 분량</title>
+<style>html,body{margin:0;height:100%;background:#0B0B0C;color:#9A958D;font-family:-apple-system,system-ui,sans-serif}body{display:grid;place-items:center;font-size:15px}</style>
+</head>
+<body>
+<div id="boot">오늘의 분량 여는 중…</div>
+<script>
+/* 껍데기 페이지: 실제 화면은 구글 쪽에서 받아와 그립니다. 그래서 기능을 고쳐도 이 파일은 바꿀 필요가 없습니다. */
+var API = "https://script.google.com/macros/s/AKfycbx7gUBETXN6HP_SFq0Y9iGzGyguwLROZORiY7NqdNytCasvIs8kKDjyONABiqB1wgQQ/exec";
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+function boot(html){
+  html = html.replace("<head>", "<head><script>window.API_URL=" + JSON.stringify(API) + "<\/script>");
+  document.open(); document.write(html); document.close();
+}
+(function(){
+  var cached = null; try { cached = localStorage.getItem("app-html"); } catch(e){}
+  var fresh = fetch(API + "?raw=1").then(function(r){ return r.text(); }).then(function(t){
+    if (t.indexOf("<!DOCTYPE html>") !== 0) throw new Error("bad");
+    try { localStorage.setItem("app-html", t); } catch(e){}
+    return t;
+  });
+  if (cached){ fresh.catch(function(){}); boot(cached); }           // 저장된 화면으로 바로 열고, 새 버전은 다음에 열 때 반영
+  else fresh.then(boot).catch(function(){ document.getElementById("boot").textContent = "연결할 수 없어요. 인터넷을 확인하고 다시 열어 주세요."; });
+})();
+</script>
+</body>
+</html>
