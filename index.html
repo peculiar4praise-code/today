@@ -30,8 +30,8 @@ function boot(html){
     try { localStorage.setItem("app-html", t); } catch(e){}
     return t;
   });
-  if (cached){ fresh.catch(function(){}); boot(cached); }           // 저장된 화면으로 바로 열고, 새 버전은 다음에 열 때 반영
-  else fresh.then(boot).catch(function(){ document.getElementById("boot").textContent = "연결할 수 없어요. 인터넷을 확인하고 다시 열어 주세요."; });
+  function start(){ if (cached){ fresh.catch(function(){}); boot(cached); }           // 저장된 화면으로 바로 열고, 새 버전은 다음에 열 때 반영
+  else fresh.then(boot).catch(function(){ document.getElementById("boot").textContent = "연결할 수 없어요. 인터넷을 확인하고 다시 열어 주세요."; }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
 </body>
