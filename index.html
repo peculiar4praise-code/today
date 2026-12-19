@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>오늘의 분량</title>
-<style>html,body{margin:0;height:100%;background:#0B0B0C;color:#9A958D;font-family:-apple-system,system-ui,sans-serif}body{display:grid;place-items:center;font-size:15px}</style>
+<style>html,body{margin:0;height:100%;background:#0B0B0C;color:#9A958D;font-family:-apple-system,system-ui,sans-serif}body{display:grid;place-items:center;font-size:15px}#boot{display:flex;gap:12px}#boot i{width:11px;height:11px;border-radius:50%;background:#FF6B35;opacity:.14;animation:a 1.5s infinite}#boot i+i{animation-name:b}#boot i+i+i{animation-name:c}@keyframes a{0%,80%{opacity:1}81%,100%{opacity:.14}}@keyframes b{0%,26%{opacity:.14}27%,80%{opacity:1}81%,100%{opacity:.14}}@keyframes c{0%,53%{opacity:.14}54%,80%{opacity:1}81%,100%{opacity:.14}}</style>
 </head>
 <body>
-<div id="boot">오늘의 분량 여는 중…</div>
+<div id="boot"><i></i><i></i><i></i></div>
 <script>
 /* 껍데기 페이지: 실제 화면은 구글 쪽에서 받아와 그립니다. 그래서 기능을 고쳐도 이 파일은 바꿀 필요가 없습니다. */
 var API = "https://script.google.com/macros/s/AKfycbx7gUBETXN6HP_SFq0Y9iGzGyguwLROZORiY7NqdNytCasvIs8kKDjyONABiqB1wgQQ/exec";
